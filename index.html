@@ -1,0 +1,116 @@
+import React from 'react';
+import { MapPin, Phone, Mail, Clock, Instagram, Sparkles, Star } from 'lucide-react';
+
+export default function App() {
+  const services = [
+    "Diseño de Mirada",
+    "Manicura y Nail Art",
+    "Maquillaje Profesional",
+    "Estética y Skin Care"
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-[#FDFBF7] font-sans flex flex-col items-center">
+      
+      {/* Hero / Header Simple */}
+      <header className="w-full max-w-4xl px-6 pt-16 pb-12 flex flex-col items-center text-center">
+        <div className="mb-8 relative">
+          <div className="absolute inset-0 bg-[#D4AF37]/10 blur-3xl rounded-full"></div>
+          <img 
+            src="fina.jpg" 
+            alt="Maflor Studio Logo" 
+            className="w-48 h-48 md:w-56 md:h-56 object-contain relative z-10 drop-shadow-2xl rounded-full border border-[#D4AF37]/20"
+            onError={(e) => {
+              e.target.onerror = null; 
+              e.target.style.display = 'none';
+              e.target.nextElementSibling.style.display = 'flex';
+            }}
+          />
+          <div className="hidden w-48 h-48 rounded-full border border-[#D4AF37] items-center justify-center bg-[#0a0a0a]">
+            <span className="font-serif text-2xl text-[#D4AF37]">Maflor</span>
+          </div>
+        </div>
+
+        <h1 className="text-3xl md:text-5xl font-serif mb-4 tracking-wide">
+          Maflor <span className="text-[#D4AF37]">Studio</span>
+        </h1>
+        <p className="text-gray-400 font-light tracking-[0.2em] uppercase text-sm mb-8">
+          Belleza & Sofisticación
+        </p>
+        <div className="w-16 h-[1px] bg-[#D4AF37] mb-8"></div>
+      </header>
+
+      {/* Servicios Quick List */}
+      <section className="w-full max-w-2xl px-6 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {services.map((service, index) => (
+            <div key={index} className="flex items-center gap-3 p-4 border border-[#D4AF37]/10 bg-[#0a0a0a]/50 rounded-lg">
+              <Star className="w-4 h-4 text-[#D4AF37]" />
+              <span className="text-sm font-light tracking-wide">{service}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Info de Contacto Simple */}
+      <section className="w-full max-w-4xl px-6 grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        <div className="space-y-6">
+          <div className="flex items-start gap-4">
+            <MapPin className="w-5 h-5 text-[#D4AF37] mt-1 shrink-0" />
+            <div>
+              <h3 className="font-serif text-[#D4AF37] mb-1">Ubicación</h3>
+              <p className="text-sm text-gray-400 font-light">
+                Condell 847, 7501221<br />
+                Providencia, Región Metropolitana
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4">
+            <Phone className="w-5 h-5 text-[#D4AF37] mt-1 shrink-0" />
+            <div>
+              <h3 className="font-serif text-[#D4AF37] mb-1">Contacto</h3>
+              <a href="tel:+56930269975" className="text-sm text-gray-400 hover:text-white transition-colors">+56 9 3026 9975</a>
+              <br />
+              <a href="mailto:Cescalona780@gmail.com" className="text-sm text-gray-400 hover:text-white transition-colors">Cescalona780@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <div className="flex items-start gap-4">
+            <Clock className="w-5 h-5 text-[#D4AF37] mt-1 shrink-0" />
+            <div>
+              <h3 className="font-serif text-[#D4AF37] mb-1">Horarios</h3>
+              <p className="text-sm text-gray-400 font-light">
+                <span className="text-white/70">Lun - Vie:</span> 10:00 - 20:00<br />
+                <span className="text-white/70">Sáb - Dom:</span> 10:00 - 16:00
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4">
+            <a 
+              href="https://wa.me/56930269975" 
+              className="inline-block w-full text-center py-4 bg-[#D4AF37] text-black font-medium uppercase tracking-widest text-xs hover:bg-[#F3E5AB] transition-all"
+            >
+              Agendar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer Minimal */}
+      <footer className="w-full py-8 border-t border-[#D4AF37]/10 flex flex-col items-center gap-4">
+        <div className="flex gap-6">
+          <a href="#" className="text-gray-500 hover:text-[#D4AF37] transition-colors">
+            <Instagram className="w-5 h-5" />
+          </a>
+        </div>
+        <p className="text-[10px] tracking-widest text-gray-600 uppercase">
+          © {new Date().getFullYear()} Maflor Studio
+        </p>
+      </footer>
+    </div>
+  );
+}
